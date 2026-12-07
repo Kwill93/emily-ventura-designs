@@ -1,0 +1,104 @@
+# Pages CMS: the editor Emily uses at https://app.pagescms.org
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  extensions: [jpg, jpeg, png, webp, heic]
+  rename: safe
+
+content:
+  - name: home
+    label: Home page
+    icon: Home01
+    type: file
+    path: content/home.json
+    fields:
+      - name: photo
+        label: Big photo
+        type: image
+        required: true
+        description: The one big photo on the landing page. Wide (landscape) photos work best.
+      - name: photo_description
+        label: Photo description
+        type: string
+        description: A few words describing the photo, for people using screen readers and for Google.
+      - name: headline
+        label: Headline
+        type: text
+        required: true
+      - name: tagline
+        label: Small line under the headline
+        type: string
+
+  - name: portfolio
+    label: Portfolio
+    icon: Image01
+    type: file
+    path: content/portfolio.json
+    fields:
+      - name: about_text
+        label: Meet Emily text
+        type: text
+        description: Shown in the pink box at the top of the Portfolio page. Two or three sentences is plenty.
+      - name: about_photo
+        label: Photo beside Meet Emily
+        type: image
+      - name: about_photo_description
+        label: Photo description
+        type: string
+      - name: photos
+        label: Portfolio photos
+        type: object
+        list: true
+        description: Drag to reorder. Photos line up in even rows automatically; nothing gets cropped.
+        fields:
+          - name: photo
+            label: Photo
+            type: image
+            required: true
+          - name: description
+            label: Photo description
+            type: string
+            description: A few words about the photo, for screen readers and Google.
+          - name: full_width
+            label: Show this photo across the full width
+            type: boolean
+            description: Best for wide (landscape) photos you want to feature.
+
+  - name: contact
+    label: Contact info
+    icon: Mail01
+    type: file
+    path: content/contact.json
+    fields:
+      - name: email
+        label: Email
+        type: string
+        required: true
+      - name: phone
+        label: Phone
+        type: string
+      - name: instagram
+        label: Instagram username
+        type: string
+        description: Just the username, without the @.
+      - name: location
+        label: Based in
+        type: string
+      - name: contact_page_heading
+        label: Contact page heading
+        type: string
+      - name: contact_page_text
+        label: Contact page text
+        type: text
+      - name: contact_page_photo
+        label: Contact page photo
+        type: image
+      - name: contact_page_photo_description
+        label: Photo description
+        type: string
+      - name: closing_heading
+        label: Heading in the wine-colored strip at the bottom of Portfolio
+        type: string
+      - name: closing_line
+        label: Small line under it
+        type: string
