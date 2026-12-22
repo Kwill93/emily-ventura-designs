@@ -88,7 +88,8 @@ IG_SVG = ('<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="c
 
 def head(title, desc, image_path, page):
     p = photo(image_path)
-    og = f'<meta property="og:image" content="img/{p[0]}-1600.webp">\n' if p else ""
+    base = f"https://{DOMAIN}/" if DOMAIN else ""
+    og = f'<meta property="og:image" content="{base}img/{p[0]}-1600.webp">\n' if p else ""
     canonical = f'<link rel="canonical" href="https://{DOMAIN}/{"" if page == "index.html" else page}">\n' if DOMAIN else ""
     robots = '<meta name="robots" content="noindex">\n' if NOINDEX else ""
     return f"""<!DOCTYPE html>
@@ -210,6 +211,33 @@ def portfolio_rows(items):
 
 
 # --------------------------------------------------------------------------- pages
+OLD_PAGES = {
+    "home": "",
+    "about": "portfolio.html",
+    "services": "",
+    "destinations": "contact.html",
+    "coming-soon": "",
+    "privacy-policy": "",
+}
+
+
+def redirect_page(target):
+    url = f"https://{DOMAIN}/{target}" if DOMAIN else (target or "./")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Emily Ventura Designs</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace("{url}")</script>
+</head>
+<body><p><a href="{url}">Continue to Emily Ventura Designs</a></p></body>
+</html>
+"""
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -301,6 +329,9 @@ def build():
 
     for name, page in (("index.html", home), ("portfolio.html", port), ("contact.html", contact)):
         (OUT / name).write_text(page)
+    # Addresses from her old Showit site, so Google and old links land on the new pages.
+    for old, new in OLD_PAGES.items():
+        (OUT / f"{old}.html").write_text(redirect_page(new))
     print(f"built {len(_cache)} photos into {OUT}")
 
 
